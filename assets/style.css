@@ -12,6 +12,8 @@
   --gold:#d4a84b;
   --gold-2:#f1cf7f;
   --bone:#f4e8d6;
+  --green:#1f9d55;
+  --green-2:#2fc26e;
   --bone-2:#cbbba5;
   --mute:#8d7c6c;
   --glass:rgba(24,12,12,.55);
@@ -239,7 +241,7 @@ html[dir="ltr"] .reel .badges{align-items:flex-start}
 .story .wid{margin-top:.4rem}
 .story .poll{display:grid;gap:4px}
 .story .poll span{display:block;font-size:9px;background:rgba(255,255,255,.92);color:#200;border-radius:6px;padding:.15rem .4rem;text-align:center;font-weight:800}
-.story .ptag{display:inline-block;background:var(--gold);color:#1a0606;font-family:var(--display);font-size:clamp(11px,1vw,14px);padding:.1rem .45rem;border-radius:6px;transform:rotate(-4deg)}
+.story .ptag{display:inline-block;background:var(--green);color:#fff;font-family:var(--display);font-size:clamp(11px,1vw,14px);padding:.1rem .45rem;border-radius:6px;transform:rotate(-4deg)}
 .story .sn{position:absolute;bottom:.5rem;inset-inline-end:.6rem;font-size:10px;color:rgba(255,255,255,.55);font-family:var(--latin)}
 .story-legend{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:1.6rem;font-size:14px;color:var(--bone-2)}
 .story-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:.4rem;vertical-align:middle}
@@ -375,4 +377,31 @@ body.ready .dock{transform:translateX(-50%) translateY(0)}
   .swatches.big{grid-template-columns:repeat(3,1fr)}
   .swatches.big .sw{aspect-ratio:auto;min-height:120px;min-width:0;font-size:10px;padding:.6rem}
   .swatches.big .sw b{font-size:14px}
+}
+
+/* ---------- فارسی: بدون فاصله‌گذاری حروف (حروف فارسی باید به هم بچسبند) ---------- */
+html[dir="rtl"] body *{letter-spacing:0!important}
+html[dir="rtl"] .reel .badge,html[dir="rtl"] .board.top i{letter-spacing:.06em!important}
+
+/* ---------- تقویم با تاریخ واقعی ---------- */
+.cal div.x{background:none;border-style:dashed;opacity:.35}
+.cal .d{display:block;color:var(--bone-2);font-size:11px}
+.cal .r{background:var(--blood)!important}
+/* ---------- اصلاحیه / چرا ما ---------- */
+.revise{display:flex;gap:1rem;align-items:flex-start;margin-top:1.6rem;padding:1.1rem 1.3rem;border-radius:16px;
+  border:1px solid rgba(47,194,110,.35);background:linear-gradient(135deg,rgba(31,157,85,.14),rgba(31,157,85,.03))}
+.revise .ri{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--green);box-shadow:0 8px 24px rgba(31,157,85,.35)}
+.revise .ri svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}
+.revise p{color:var(--bone);font-size:15.5px;line-height:1.9;margin:0}
+.revise b{color:var(--green-2)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:3rem}
+.why .card .n{font-family:var(--display);font-size:46px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--gold);margin-bottom:.8rem}
+@media (max-width:1100px){.why{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.why{grid-template-columns:1fr}}
+
+bdi{unicode-bidi:isolate;direction:ltr;font-family:var(--latin);font-weight:800}
+@media (max-width:860px){
+  .scroll-cue{position:relative;inset:auto;bottom:auto;transform:none!important;margin:3rem auto 0;display:block;width:max-content}
+  html[dir="ltr"] .scroll-cue{transform:none!important}
+  .hero{padding-bottom:4rem}
 }

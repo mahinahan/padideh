@@ -12,6 +12,7 @@ const CONFIG = {
   // مبلغ کل پکیج به تومان و شرایط پرداخت (درصد)
   total: 120000000,
   payment: [70, 30],
+  publishStart: "2026-12-22", // تاریخ شروع تقویم انتشار (۱ دی ۱۴۰۵)
   music: { file: "assets/music.mp3", volume: 0.32 } // اگر فایل موسیقی بگذارید، به‌جای موسیقی تولیدی پخش می‌شود
 };
 
@@ -67,12 +68,12 @@ const REELS = [
 
 /* ---------------- داده استوری ---------------- */
 const SCAT = {
-  price:  { c: "#b3121b", bg: "linear-gradient(170deg,#5b070c,#140303)", fa: "قیمت روز", en: "Daily price" },
+  price:  { c: "#1f9d55", bg: "linear-gradient(170deg,#0c4a28,#03140a)", fa: "قیمت روز", en: "Daily price" },
   poll:   { c: "#d4a84b", bg: "linear-gradient(170deg,#3d2c0b,#100903)", fa: "نظرسنجی و کوییز", en: "Polls & quiz" },
   bts:    { c: "#6b6b6b", bg: "linear-gradient(170deg,#2a2422,#0b0807)", fa: "پشت صحنه", en: "Behind the scenes" },
   guide:  { c: "#f4e8d6", bg: "linear-gradient(170deg,#3a302a,#0e0a08)", fa: "راهنمای برش", en: "Cut guide" },
   recipe: { c: "#ff6a2b", bg: "linear-gradient(170deg,#5a2108,#140603)", fa: "دستور پخت", en: "Recipes" },
-  trust:  { c: "#2f8f5b", bg: "linear-gradient(170deg,#0f3a24,#04100a)", fa: "تضمین و اعتماد", en: "Guarantee & trust" },
+  trust:  { c: "#8fa3b8", bg: "linear-gradient(170deg,#1d2630,#07090c)", fa: "تضمین و اعتماد", en: "Guarantee & trust" },
   offer:  { c: "#e0262f", bg: "linear-gradient(170deg,#7a0a10,#1a0304)", fa: "پیشنهاد ویژه", en: "Special offer" }
 };
 const STORIES = [
@@ -135,20 +136,28 @@ function renderStories() {
   const counts = {};
   STORIES.forEach(s => counts[s[0]] = (counts[s[0]] || 0) + 1);
   $("#storyLegend").innerHTML = Object.keys(SCAT).map(k =>
-    `<span><i style="background:${SCAT[k].c}"></i>${t(SCAT[k])} · ${num(counts[k])}</span>`).join("");
+    `<span><i style="background:${SCAT[k].c}"></i>${t(SCAT[k])} (${num(counts[k])})</span>`).join("");
 }
 
 function renderCal() {
   const daysFa = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
   const daysEn = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
   const plan = { 0: ["s"], 1: ["r"], 2: ["s"], 4: ["r", "s"], 5: ["s"], 7: ["s"], 8: ["r"], 9: ["s"], 11: ["r", "s"], 12: ["s"] };
-  let rc = 0, sc = 0, html = (LANG === "fa" ? daysFa : daysEn).map(d => `<div class="h">${d}</div>`).join("");
+  const [y, m, d] = CONFIG.publishStart.split("-").map(Number);
+  const start = new Date(Date.UTC(y, m - 1, d, 12));
+  const lead = (start.getUTCDay() + 1) % 7; // شنبه = ۰
+  const fmt = new Intl.DateTimeFormat(LANG === "fa" ? "fa-IR-u-ca-persian" : "en-US-u-ca-persian", { day: "numeric", month: LANG === "fa" ? "long" : "short", timeZone: "UTC" });
+  let rc = 0, sc = 0, html = (LANG === "fa" ? daysFa : daysEn).map(x => `<div class="h">${x}</div>`).join("");
+  for (let i = 0; i < lead; i++) html += `<div class="x"></div>`;
   for (let i = 0; i < 14; i++) {
+    const day = new Date(start.getTime() + i * 864e5);
     const items = (plan[i] || []).map(x => x === "r"
       ? `<span class="r">${LANG === "fa" ? "ریلز " : "Reel "}${num(++rc)}</span>`
       : `<span class="s">${LANG === "fa" ? "استوری " : "Story "}${num(++sc)}</span>`).join("");
-    html += `<div>${num(i + 1)}${items}</div>`;
+    html += `<div><span class="d">${fmt.format(day)}</span>${items}</div>`;
   }
+  const tail = (7 - (lead + 14) % 7) % 7;
+  for (let i = 0; i < tail; i++) html += `<div class="x"></div>`;
   $("#cal").innerHTML = html;
 }
 
@@ -180,7 +189,7 @@ function renderContact() {
   $("#footerText").innerHTML = L
     ? `پروپوزال اختصاصی برای <b>شهر گوشت پدیده</b> · کرج · آذر ۱۴۰۵<br>تهیه‌شده توسط ${CONFIG.producer.fa}`
     : `A bespoke proposal for <b>Padideh Meat City</b> · Karaj · December 2026<br>Prepared by ${CONFIG.producer.en}`;
-  const words = L ? ["کیفیت ممتاز", "کمترین قیمت", "تضمینی", "کرج", "۱۰ ریلز 4K", "۲۰ استوری", "هویت بصری", "ترازو دروغ نمی‌گوید"]
+  const words = L ? ["کیفیت ممتاز", "کمترین قیمت", "تضمینی", "کرج", "۱۰ ریلز <bdi>4K</bdi>", "۲۰ استوری", "هویت بصری", "ترازو دروغ نمی‌گوید"]
                   : ["Premium quality", "Lowest price", "Guaranteed", "Karaj", "10 Reels in 4K", "20 Stories", "Visual identity", "The scale never lies"];
   const line = words.map(w => `<span>${w}</span>`).join("");
   $("#marq").innerHTML = line + line;
