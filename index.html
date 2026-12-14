@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پروپوزال تبلیغاتی | شهر گوشت پدیده — کرج</title>
+<meta name="description" content="پروپوزال تولید ۱۰ ریلز سینمایی 4K و ۲۰ استوری همراه با طراحی هویت بصری برای شهر گوشت پدیده، کرج">
+<meta name="theme-color" content="#070404">
+<meta property="og:title" content="شهر گوشت پدیده — پروپوزال کمپین سینمایی">
+<meta property="og:description" content="۱۰ ریلز 4K · ۲۰ استوری · هویت بصری کامل">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b3121b'/%3E%3Cpath d='M16 26c4-8 10-10 16-10s12 2 16 10' stroke='%23f4e8d6' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='38' r='8' fill='%23f4e8d6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- لایه‌های سینمایی -->
+<canvas id="embers" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="letterbox top" aria-hidden="true"></div>
+<div class="letterbox bottom" aria-hidden="true"></div>
+
+<!-- اینترو -->
+<div id="intro" role="dialog" aria-label="Intro">
+  <div class="intro-inner">
+    <div class="intro-count" id="count">۳</div>
+    <div class="intro-ring"></div>
+    <div class="intro-caption" data-en="MEAT CITY PROPOSAL">پروپوزال شهر گوشت</div>
+    <button class="intro-start" id="enter" data-en="Enter with sound ▸">ورود با صدا ◂</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ هیرو ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-kicker reveal" data-en="KARAJ · ADVERTISING PROPOSAL · WINTER 2026">کرج · پروپوزال تبلیغاتی · زمستان ۱۴۰۵</div>
+      <h1 class="reveal d1" id="heroTitle" data-en="Padideh<br><span class='red'>Meat City</span>">شهر گوشت<br><span class="red">پدیده</span></h1>
+      <p class="hero-sub reveal d2" data-en="<b>Iran's best quality at the lowest price — guaranteed.</b> A cinematic campaign of 10 Reels in 4K, 20 designed Stories and a complete visual identity, built to turn a promise into a brand.">
+        <b>بهترین کیفیت، با پایین‌ترین قیمت در ایران — تضمینی.</b>
+        یک کمپین سینمایی شامل ۱۰ ریلز 4K، ۲۰ استوری طراحی‌شده و یک هویت بصری کامل؛ برای اینکه این قول، به یک برند تبدیل شود.
+      </p>
+      <div class="btns reveal d3">
+        <a class="btn" href="#reels" data-en="See the 10 Reels">دیدن ۱۰ ریلز</a>
+        <a class="btn ghost" href="#market" data-en="Market analysis">تحلیل بازار</a>
+      </div>
+    </div>
+    <div class="stage reveal d2" id="stage">
+      <div class="spot"></div>
+      <div class="scene" id="scene"><div class="scaler" id="scaler">
+        <div class="plate" id="plate"></div>
+        <div class="ring3d" id="ring3d"></div>
+      </div></div>
+      <div class="stage-shadow"></div>
+    </div>
+  </div>
+  <div class="scroll-cue" data-en="SCROLL">اسکرول</div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marq"></div>
+</div>
+
+<!-- ============ خلاصه ============ -->
+<section id="scope">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-en="01 — Project scope">۰۱ — دامنه پروژه</div>
+    <h2 class="title reveal d1" data-en="One promise, <em>told cinematically</em>">یک قول، <em>به زبان سینما</em></h2>
+    <p class="lead reveal d2" data-en="Padideh Meat City has something most competitors cannot claim: top quality and the lowest price, with a guarantee. The problem is that customers have heard this sentence before. Our job is to make it visible, provable and memorable.">
+      شهر گوشت پدیده چیزی دارد که بیشتر رقبا نمی‌توانند ادعا کنند: کیفیت بالا و پایین‌ترین قیمت، همراه با تضمین. مشکل این است که مشتری این جمله را قبلاً زیاد شنیده. کار ما این است که این ادعا را <b>دیدنی، اثبات‌پذیر و ماندگار</b> کنیم.
+    </p>
+    <div class="stats">
+      <div class="stat tilt reveal"><div class="big num" data-count="10">۰</div><p data-en="Cinematic Reels, shot and delivered in 4K">ریلز سینمایی، فیلمبرداری و تحویل با کیفیت 4K</p></div>
+      <div class="stat tilt reveal d1"><div class="big num" data-count="20">۰</div><p data-en="Designed Stories in the new brand system">استوری طراحی‌شده بر اساس سیستم هویت جدید</p></div>
+      <div class="stat tilt reveal d2"><div class="big num" data-count="1">۰</div><p data-en="Complete visual identity: colours, type, templates">هویت بصری کامل: پالت رنگ، تایپوگرافی، قالب‌ها</p></div>
+      <div class="stat tilt reveal d3"><div class="big num" data-count="2">۰</div><p data-en="Weeks of production, from research to final delivery">هفته برنامه تولید؛ از تحقیق تا تحویل نهایی</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ============ بازار ============ -->
+<section id="market">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-en="02 — Market analysis">۰۲ — تحلیل بازار تبلیغات گوشت</div>
+    <h2 class="title reveal d1" data-en="The market is <em>price-sensitive</em> — and visually silent">بازار <em>حساس به قیمت</em> است، اما از نظر بصری ساکت</h2>
+    <p class="lead reveal d2" data-en="Where the customer stands, what competitors say, and the gap Padideh can own.">مشتری کجا ایستاده، رقبا چه می‌گویند، و چه فضای خالی‌ای برای پدیده وجود دارد.</p>
+
+    <div class="market-grid">
+      <div class="card span-5 tilt reveal">
+        <span class="tag" data-en="Price snapshot · 2 Dec 2026">نبض قیمت · ۱۲ آذر ۱۴۰۵</span>
+        <h3 data-en="Meat is a big-ticket purchase">گوشت یک خرید سنگین است</h3>
+        <div class="price-big num" data-en="2,620,000 <small>toman / kg · lamb leg</small>">۲٬۶۲۰٬۰۰۰ <small>تومان / کیلو · ران گوسفندی</small></div>
+        <div class="price-big num" style="font-size:clamp(28px,3vw,42px);color:var(--gold-2);margin-top:.6rem" data-en="1,750,000 <small>toman / kg · mixed mince</small>">۱٬۷۵۰٬۰۰۰ <small>تومان / کیلو · چرخ‌کرده مخلوط</small></div>
+        <p class="note" data-en="Market reports describe prices as stable — but stable does not mean affordable. Every 100,000 toman difference per kilo is felt in the family budget.">گزارش‌های بازار قیمت‌ها را «باثبات» توصیف می‌کنند، اما ثبات به معنای ارزانی نیست. هر ۱۰۰ هزار تومان اختلاف در هر کیلو، مستقیماً در سبد خانواده حس می‌شود.</p>
+      </div>
+
+      <div class="card span-7 tilt reveal d1">
+        <span class="tag" data-en="Karaj">کرج</span>
+        <h3 data-en="A big, diverse, competitive city">شهری بزرگ، متنوع و پررقابت</h3>
+        <ul>
+          <li data-en="Karaj is Iran's fourth most populous metropolis and, after Tehran, its largest destination for internal migration — nicknamed “little Iran”.">کرج چهارمین کلانشهر پرجمعیت ایران و پس از تهران بزرگ‌ترین شهر مهاجرپذیر کشور است؛ به همین دلیل به آن «ایران کوچک» می‌گویند.</li>
+          <li data-en="Dozens of “super meat” and “super protein” shops compete across Mehrshahr, Golshahr, Azimiyeh, Rajaei Shahr and beyond — mostly with similar names and no distinct identity.">ده‌ها «سوپر گوشت» و «سوپر پروتئین» در مهرشهر، گلشهر، عظیمیه، رجایی‌شهر و… با هم رقابت می‌کنند؛ اغلب با اسم‌های مشابه و بدون هویت متمایز.</li>
+          <li data-en="An audience from every region of Iran means the creative must speak a shared language: family, the dinner table, fairness.">مخاطبی از همه‌جای ایران یعنی خلاقیت باید به زبان مشترک حرف بزند: خانواده، سفره، و انصاف.</li>
+        </ul>
+      </div>
+
+      <div class="card span-6 tilt reveal">
+        <span class="tag" data-en="How competitors advertise">رقبا چطور تبلیغ می‌کنند؟</span>
+        <h3 data-en="The common pattern">الگوی رایج در بازار</h3>
+        <ul>
+          <li data-en="Handheld phone videos under fluorescent shop light">ویدیوی موبایلی دستی زیر نور مهتابی مغازه</li>
+          <li data-en="Price lists on plain backgrounds with no design system">لیست قیمت روی پس‌زمینه ساده، بدون سیستم طراحی</li>
+          <li data-en="Repeating the same claim: “fresh”, “cheap”, “top quality”">تکرار همان ادعاها: «تازه»، «ارزان»، «درجه یک»</li>
+          <li data-en="Raw-meat close-ups that can feel harsh rather than appetising">نماهای خام و بی‌نورپردازی که به‌جای اشتها، حس نامطبوع می‌دهد</li>
+          <li data-en="No storytelling, no recurring characters, no proof">بدون روایت، بدون کاراکتر ثابت، بدون اثبات</li>
+        </ul>
+      </div>
+
+      <div class="card span-6 tilt reveal d1">
+        <span class="tag" data-en="Where attention is">توجه مخاطب کجاست؟</span>
+        <h3 data-en="Reels is the main stage">ریلز، صحنه اصلی است</h3>
+        <p data-en="According to Meta, more than half of the time people spend on Instagram now goes to Reels. Short vertical video is where a local brand can win attention without a national TV budget — if the production value stands out from the feed.">به گفته متا، اکنون بیش از نیمی از زمانی که کاربران در اینستاگرام می‌گذرانند صرف ریلز می‌شود. ویدیوی عمودی کوتاه جایی است که یک برند محلی بدون بودجه تلویزیون سراسری می‌تواند دیده شود — به شرطی که کیفیت تولیدش از فید بقیه جدا باشد.</p>
+        <p class="note" data-en="Stories do the daily work: price of the day, polls, offers and reminders.">استوری‌ها کار روزانه را انجام می‌دهند: قیمت روز، نظرسنجی، پیشنهاد ویژه و یادآوری.</p>
+      </div>
+
+      <div class="card span-12 tilt reveal">
+        <span class="tag" data-en="Key insights">بینش‌های کلیدی</span>
+        <div class="insight"><div class="n num">۱</div><div><h3 data-en="Price claims are not believed — proof is">ادعای قیمت باور نمی‌شود؛ اثبات باور می‌شود</h3><p data-en="Show the scale, the receipt and the per-kilo price on screen. Let the camera do the convincing.">ترازو، فاکتور و قیمت هر کیلو را روی تصویر نشان بدهیم. بگذاریم دوربین قانع کند.</p></div></div>
+        <div class="insight"><div class="n num">۲</div><div><h3 data-en="Quality is felt through craft">کیفیت از طریق «هنر قصابی» حس می‌شود</h3><p data-en="Slow-motion cuts, hands, knives and warm light make quality tangible without saying the word.">برش‌های آهسته، دست‌ها، چاقو و نور گرم؛ کیفیت را بدون گفتن کلمه‌اش ملموس می‌کنند.</p></div></div>
+        <div class="insight"><div class="n num">۳</div><div><h3 data-en="Sell the dinner table, not the meat">سفره را بفروشیم، نه گوشت را</h3><p data-en="The emotional payoff is the family meal — kabab, khoresh, the Friday gathering.">نتیجه احساسی، سفره خانواده است — کباب، خورش، دورهمی جمعه.</p></div></div>
+        <div class="insight"><div class="n num">۴</div><div><h3 data-en="A strong identity is the competitive edge">هویت بصری قوی، مزیت رقابتی است</h3><p data-en="In a category where everyone looks the same, a cinematic black-red-gold system is instantly recognisable in the feed.">در دسته‌ای که همه شبیه هم‌اند، یک سیستم سینمایی سیاه-قرمز-طلایی در فید فوراً شناخته می‌شود.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ایده ============ -->
+<section class="bigidea" id="idea">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-en="03 — The big idea">۰۳ — ایده مرکزی کمپین</div>
+    <div class="quote reveal d1" data-en="The scale <span>never lies.</span>">ترازو <span>دروغ نمی‌گوید.</span></div>
+    <p class="lead reveal d2" style="margin-inline:auto" data-en="Campaign line: “Iran's best meat, at the lowest price. Guaranteed.” Every piece of content returns to one symbol — the honest scale — proving weight, price and quality in front of the customer.">شعار کمپین: «بهترین گوشت ایران، با کمترین قیمت. تضمینی.» همه محتواها به یک نماد برمی‌گردند — <b>ترازوی صادق</b> — که وزن، قیمت و کیفیت را جلوی چشم مشتری اثبات می‌کند.</p>
+    <div class="pillars">
+      <div class="card pillar tilt reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg></div><h3 data-en="Proof">اثبات</h3><p data-en="Scale, receipt and price on screen — transparency as an aesthetic.">ترازو، فاکتور و قیمت روی تصویر؛ شفافیت به‌عنوان زیبایی‌شناسی.</p></div>
+      <div class="card pillar tilt reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l9-9M13 11l6-6 1 4-5 5zM4 20l2-5 3 3z"/></svg></div><h3 data-en="Craft">هنر</h3><p data-en="The master butcher as hero: precision, slow motion, sound design.">استادِ قصاب به‌عنوان قهرمان: دقت، اسلوموشن، طراحی صدا.</p></div>
+      <div class="card pillar tilt reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h18M5 12a7 7 0 0014 0M12 5v2M8 6l1 2M16 6l-1 2"/></svg></div><h3 data-en="Table">سفره</h3><p data-en="Every story ends at the family table — warmth, steam, togetherness.">هر روایت سر سفره خانواده تمام می‌شود — گرما، بخار، باهم‌بودن.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ============ هویت ============ -->
+<section id="identity">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-en="04 — Visual identity">۰۴ — طراحی هویت بصری</div>
+    <h2 class="title reveal d1" data-en="Black, blood-red <em>&amp; gold</em>">سیاه، قرمزِ خونی <em>و طلایی</em></h2>
+    <p class="lead reveal d2" data-en="A premium, cinematic system built around Padideh's existing logo, reading as “butcher's quality” and “honest price” at the same time. All assets are delivered in every format.">سیستمی لوکس و سینمایی که هم‌زمان «کیفیت قصابی ممتاز» و «قیمت منصفانه» را منتقل می‌کند. این سیستم بر پایه لوگوی فعلی پدیده ساخته می‌شود و همه فایل‌ها در همه فرمت‌ها تحویل داده می‌شوند.</p>
+
+    <div class="id-grid">
+      <div class="card tilt reveal palette-card">
+        <h3 data-en="Colour palette">پالت رنگی</h3>
+        <p data-en="Five colours carry the whole campaign: night black for the cinematic frame, blood red for appetite and urgency, ember for heat and fire, gold for luxury and the guarantee, and bone for clean text and calm.">پنج رنگ کل کمپین را حمل می‌کنند: سیاه شب برای قاب سینمایی، قرمز خونی برای اشتها و فوریت، اخگر برای گرما و آتش، طلایی برای لوکس‌بودن و تضمین، و استخوانی برای متن تمیز و آرامش.</p>
+        <div class="swatches big">
+          <div class="sw" style="background:#070404;color:#f4e8d6"><b data-en="Night">شب</b><span data-en="Background · 50%">پس‌زمینه · ۵۰٪</span>#070404</div>
+          <div class="sw" style="background:#b3121b;color:#fff"><b data-en="Blood">خون</b><span data-en="Accent · 20%">تأکید · ۲۰٪</span>#B3121B</div>
+          <div class="sw" style="background:#ff6a2b;color:#200"><b data-en="Ember">اخگر</b><span data-en="Highlight · 5%">هایلایت · ۵٪</span>#FF6A2B</div>
+          <div class="sw" style="background:#d4a84b;color:#200"><b data-en="Gold">طلا</b><span data-en="Luxury · 10%">لوکس · ۱۰٪</span>#D4A84B</div>
+          <div class="sw" style="background:#f4e8d6;color:#200"><b data-en="Bone">استخوانی</b><span data-en="Text · 15%">متن · ۱۵٪</span>#F4E8D6</div>
+        </div>
+        <div class="ratio" aria-hidden="true"><i style="flex:50;background:#070404"></i><i style="flex:20;background:#b3121b"></i><i style="flex:5;background:#ff6a2b"></i><i style="flex:10;background:#d4a84b"></i><i style="flex:15;background:#f4e8d6"></i></div>
+      </div>
+
+      <div class="card tilt reveal d1">
+        <h3 data-en="Typography & usage">تایپوگرافی و نحوه استفاده</h3>
+        <p data-en="The existing Padideh logo stays as it is; the new system is built around it so every Reel, Story and price board feels like one brand.">لوگوی فعلی پدیده بدون تغییر حفظ می‌شود؛ سیستم جدید دور همان لوگو ساخته می‌شود تا هر ریلز، استوری و تابلوی قیمت حس یک برند واحد را بدهد.</p>
+        <div style="margin-top:1rem">
+          <div class="type-row"><span class="type-sample" data-en="Padideh">پدیده</span><small data-en="Display · Lalezar / Peyda Black">نمایشی · لاله‌زار / پیدا بلک</small></div>
+          <div class="type-row"><span style="font-size:20px" data-en="Best quality, lowest price">بهترین کیفیت، کمترین قیمت</span><small data-en="Text · Vazirmatn / IRANSans">متن · وزیرمتن / ایران‌سنس</small></div>
+          <div class="type-row"><span style="font-size:15px;color:var(--gold-2);letter-spacing:.2em" data-en="GUARANTEED PRICE">قیمت تضمینی</span><small data-en="Labels · gold, wide spacing">برچسب‌ها · طلایی، فاصله باز</small></div>
+        </div>
+      </div>
+
+      <div class="card span-12 tilt reveal" style="grid-column:1/-1">
+        <h3 data-en="Graphic system & deliverables">سیستم گرافیکی و خروجی‌ها</h3>
+        <div class="motifs">
+          <div class="motif"><div><svg viewBox="0 0 48 48" fill="none" stroke="#d4a84b" stroke-width="2"><path d="M24 6v36M10 14h28M10 14l-6 14h12zM38 14l-6 14h12z"/></svg><span data-en="Scale icon">آیکون ترازو</span></div></div>
+          <div class="motif"><div><svg viewBox="0 0 48 48" fill="none" stroke="#e0262f" stroke-width="2"><rect x="8" y="14" width="32" height="20" rx="4"/><path d="M14 24h20M8 20h32"/></svg><span data-en="Price tag">برچسب قیمت</span></div></div>
+          <div class="motif"><div><svg viewBox="0 0 48 48" fill="none" stroke="#f4e8d6" stroke-width="2"><circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 10-12"/></svg><span data-en="Guarantee seal">مُهر تضمین</span></div></div>
+          <div class="motif"><div><svg viewBox="0 0 48 48" fill="none" stroke="#ff6a2b" stroke-width="2"><path d="M24 40c-8 0-12-6-12-12 0-8 8-10 8-20 6 4 16 10 16 20 0 6-4 12-12 12z"/></svg><span data-en="Ember / fire">اخگر / آتش</span></div></div>
+        </div>
+        <ul style="margin-top:1.4rem;columns:2;column-gap:2rem">
+          <li data-en="Guarantee seal & graphic elements">مُهر تضمین و المان‌های گرافیکی</li>
+          <li data-en="Colour palette & typography guide">پالت رنگ و راهنمای تایپوگرافی</li>
+          <li data-en="Instagram profile, highlight covers & grid plan">پروفایل اینستاگرام، کاور هایلایت‌ها و پلن گرید</li>
+          <li data-en="Story & Reel templates (editable)">قالب‌های استوری و ریلز (قابل ویرایش)</li>
+          <li data-en="Video lower-thirds, end card & watermark">زیرنویس‌های ویدیویی، کارت پایانی و واترمارک</li>
+          <li data-en="Price board, receipt & packaging sticker">تابلوی قیمت، فاکتور و استیکر بسته‌بندی</li>
+          <li data-en="Mini brand book (PDF)">برندبوک خلاصه (PDF)</li>
+          <li data-en="Source files: AI, PSD, PNG, SVG">فایل‌های منبع: AI، PSD، PNG، SVG</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ============ ریلز ============ -->
+<section id="reels">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-en="05 — 10 cinematic Reels · 4K">۰۵ — ۱۰ ریلز سینمایی · 4K</div>
+    <h2 class="title reveal d1" data-en="Ten films. <em>One promise.</em>">ده فیلم. <em>یک قول.</em></h2>
+    <p class="lead reveal d2" data-en="Every Reel is shot in 4K, graded cinematically and delivered vertical 9:16 (with a 4:5 cut for the feed). The titles below are proposed content directions only.">هر ریلز با 4K فیلمبرداری، اصلاح رنگ سینمایی و به‌صورت عمودی ۹:۱۶ تحویل می‌شود (به‌علاوه نسخه ۴:۵ برای فید). عناوین زیر فقط محورهای پیشنهادی محتواست.</p>
+    <div class="reels" id="reelGrid"></div>
+    <p class="hint reveal" data-en="✦ The scenario of each Reel is approved by the brand owner in the shared group before shooting.">✦ سناریوی هر ریلز پیش از فیلمبرداری، در گروه مشترک به تأیید صاحب برند می‌رسد.</p>
+  </div>
+</section>
+
+<!-- ============ استوری ============ -->
+<section id="stories">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-en="06 — 20 designed Stories">۰۶ — ۲۰ استوری طراحی‌شده</div>
+    <h2 class="title reveal d1" data-en="The daily <em>rhythm</em> of the brand">ریتم <em>روزانه</em> برند</h2>
+    <p class="lead reveal d2" data-en="Stories keep the conversation going between Reels: daily prices, polls, behind the scenes, cut guides, recipes and offers — all in the new identity.">استوری‌ها گفت‌وگو را بین ریلزها زنده نگه می‌دارند: قیمت روز، نظرسنجی، پشت صحنه، راهنمای برش، دستور پخت و پیشنهاد ویژه — همه با هویت بصری جدید.</p>
+    <div class="stories" id="storyGrid"></div>
+    <div class="story-legend" id="storyLegend"></div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ============ تولید ============ -->
+<section id="production">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-en="07 — Production">۰۷ — تولید و مشخصات فنی</div>
+    <h2 class="title reveal d1" data-en="Built like <em>a commercial</em>">ساخته‌شده مثل <em>یک تیزر تلویزیونی</em></h2>
+    <div class="specs">
+      <div class="card spec tilt reveal"><div class="k">4K<span>·</span>60</div><p data-en="UHD 3840×2160, 10-bit log for grading">UHD ‏۳۸۴۰×۲۱۶۰، ده‌بیتی لاگ برای اصلاح رنگ</p></div>
+      <div class="card spec tilt reveal d1"><div class="k">120<span>fps</span></div><p data-en="Slow motion for cuts, sparks and steam">اسلوموشن برای برش، جرقه و بخار</p></div>
+      <div class="card spec tilt reveal d2"><div class="k">Macro</div><p data-en="Texture close-ups: marbling, knife edge, grill">نماهای درشت بافت: رگه‌های چربی، لبه چاقو، گریل</p></div>
+      <div class="card spec tilt reveal d3"><div class="k">Sound<span>+</span></div><p data-en="Custom sound design, music & Persian voice-over">طراحی صدای اختصاصی، موسیقی و نریشن فارسی</p></div>
+    </div>
+
+    <div class="timeline">
+      <div class="step reveal"><div class="dot num">۱</div><div class="card"><div class="wk" data-en="WEEK 1">هفته اول</div><h3 data-en="Research & visual identity">تحقیق و ساخت هویت بصری</h3><p data-en="Market and competitor research; building the colour palette, typography and Reel/Story templates around Padideh's existing logo.">بررسی بازار و رقبا، ساخت پالت رنگی، تایپوگرافی و قالب‌های ریلز و استوری بر پایه لوگوی فعلی پدیده.</p></div></div>
+      <div class="step reveal"><div class="dot num">۲</div><div class="card"><div class="wk" data-en="WEEK 1">هفته اول</div><h3 data-en="Shoot-day scheduling">زمان‌بندی روز فیلمبرداری</h3><p data-en="Fixing the shoot dates according to the store's readiness date (counter display, lighting and staff).">تعیین تاریخ دقیق فیلمبرداری بر اساس تاریخ آمادگی فروشگاه (چیدمان ویترین، نور و پرسنل).</p></div></div>
+      <div class="step reveal"><div class="dot num">۳</div><div class="card"><div class="wk" data-en="WEEK 1">هفته اول</div><h3 data-en="Scenarios">سناریوها</h3><p data-en="Scenarios shared in the group and approved by the brand owner before shooting.">ارسال سناریوها در گروه مشترک و تأیید نهایی توسط صاحب برند پیش از فیلمبرداری.</p></div></div>
+      <div class="step reveal"><div class="dot num">۴</div><div class="card"><div class="wk" data-en="WEEK 2">هفته دوم</div><h3 data-en="2 shooting sessions">۲ جلسه فیلمبرداری</h3><p data-en="4K shooting in two sessions: the shop & cutting room, then the table and outdoor scenes.">فیلمبرداری 4K در دو جلسه: فروشگاه و اتاق برش، و صحنه‌های سفره و بیرونی.</p></div></div>
+      <div class="step reveal"><div class="dot num">۵</div><div class="card"><div class="wk" data-en="WEEK 2">هفته دوم</div><h3 data-en="Production & post-production">تولید و پس‌تولید</h3><p data-en="Editing, colour grading, motion graphics, sound and the 20 Story designs; final delivery of the 10 Reels.">تدوین، اصلاح رنگ، موشن‌گرافیک، صداگذاری و طراحی ۲۰ استوری؛ تحویل نهایی ۱۰ ریلز.</p></div></div>
+    </div>
+
+    <div class="card reveal" style="margin-top:2.4rem">
+      <h3 data-en="Suggested publishing calendar (first 2 weeks)">تقویم پیشنهادی انتشار (دو هفته اول)</h3>
+      <div class="cal" id="cal"></div>
+      <p class="note" data-en="Red = Reel · Gold = Story. Two Reels per week across five weeks; four Stories per week.">قرمز = ریلز · طلایی = استوری. دو ریلز در هفته طی پنج هفته؛ چهار استوری در هفته.</p>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ============ تیم ============ -->
+<section id="team">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-en="08 — Project team">۰۸ — تیم پروژه</div>
+    <h2 class="title reveal d1" data-en="The people <em>behind the camera</em>">آدم‌های <em>پشت دوربین</em></h2>
+    <div class="team">
+      <div class="card member tilt reveal">
+        <div class="avatar"><svg viewBox="0 0 48 48"><path d="M10 38V14h28v24zM10 20h28M17 9l3 5M31 9l-3 5M17 27h14M17 32h9"/></svg></div>
+        <div class="role" data-en="PROJECT MANAGER">مدیر پروژه</div>
+        <h3 data-en="Fahimeh Shayanfar">فهیمه شایان‌فر</h3>
+        <p data-en="Single point of contact for the brand: schedule, approvals in the shared group, delivery and reporting.">نقطه ارتباط اصلی با برند: زمان‌بندی، هماهنگی تأییدها در گروه مشترک، تحویل و گزارش.</p>
+      </div>
+      <div class="card member tilt reveal d1">
+        <div class="avatar"><svg viewBox="0 0 48 48"><rect x="6" y="16" width="26" height="20" rx="3"/><path d="M32 22l10-6v16l-10-6"/><circle cx="14" cy="10" r="4"/><circle cx="25" cy="10" r="4"/></svg></div>
+        <div class="role" data-en="DIRECTOR OF PHOTOGRAPHY">مدیر فیلمبرداری</div>
+        <h3 data-en="Amin Eshaghian">امین اسحاقیان</h3>
+        <p data-en="Cinematography, lighting and camera: 4K, slow motion and macro for a luxury commercial look.">تصویربرداری، نورپردازی و دوربین: 4K، اسلوموشن و ماکرو برای حس یک تیزر لوکس.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ============ پکیج ============ -->
+<section id="package">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-en="09 — Investment">۰۹ — سرمایه‌گذاری و پرداخت</div>
+    <h2 class="title reveal d1" data-en="What you <em>receive</em>">آنچه <em>تحویل می‌گیرید</em></h2>
+    <div class="pack">
+      <div class="card tilt reveal">
+        <table>
+          <thead><tr><th data-en="Item">آیتم</th><th data-en="Qty">تعداد</th><th data-en="Status">وضعیت</th></tr></thead>
+          <tbody id="priceRows"></tbody>
+        </table>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:1.4rem;gap:1rem;flex-wrap:wrap">
+          <span data-en="Total package">مبلغ کل پکیج</span>
+          <span class="total num" id="total"></span>
+        </div>
+        <div class="pay">
+          <div class="pay-step"><div class="pct num" id="pay1p"></div><div><b id="pay1"></b><span data-en="Advance payment on signing the contract">پیش‌پرداخت هنگام عقد قرارداد</span></div></div>
+          <div class="pay-step"><div class="pct num" id="pay2p"></div><div><b id="pay2"></b><span data-en="After delivery of the last teaser (Reel)">پس از تحویل آخرین تیزر (ریلز)</span></div></div>
+        </div>
+        <p class="note" data-en="Package price covers production and design. Paid ad budget (boosting) is separate.">مبلغ پکیج شامل تولید و طراحی است. بودجه تبلیغات پولی (بوست) جداگانه است.</p>
+      </div>
+      <div class="card tilt reveal d1">
+        <h3 data-en="How we measure success">چطور موفقیت را می‌سنجیم</h3>
+        <div class="kpis">
+          <div class="kpi"><b data-en="Reach">دسترسی</b><span data-en="Views & accounts reached per Reel">بازدید و حساب‌های دیده‌شده در هر ریلز</span></div>
+          <div class="kpi"><b data-en="Saves">ذخیره</b><span data-en="Saves & shares — the real sign of value">سیو و اشتراک — نشانه واقعی ارزش</span></div>
+          <div class="kpi"><b data-en="DMs">دایرکت</b><span data-en="Order & price enquiries via DM">استعلام قیمت و سفارش از دایرکت</span></div>
+          <div class="kpi"><b data-en="Visits">مراجعه</b><span data-en="In-store visits using a campaign code">مراجعه حضوری با کد کمپین</span></div>
+        </div>
+        <p class="note" data-en="A baseline is recorded before launch, and a comparison report is delivered after the last post is published.">پیش از انتشار، وضعیت فعلی پیج ثبت می‌شود و پس از انتشار آخرین محتوا گزارش مقایسه‌ای تحویل داده می‌شود.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-en="10 — Next step">۱۰ — قدم بعدی</div>
+    <h2 class="title reveal d1" data-en="Let's put the scale <em>on camera.</em>">ترازو را <em>جلوی دوربین</em> بگذاریم.</h2>
+    <p class="lead reveal d2" style="margin:0 auto 2rem" data-en="With your approval, the brand workshop can start next week.">با تأیید شما، جلسه برند از هفته آینده شروع می‌شود.</p>
+    <div class="btns reveal d3" style="justify-content:center" id="contactBtns"></div>
+    <div class="sources reveal" style="margin-top:4rem">
+      <div data-en="Market sources:">منابع تحلیل بازار:</div>
+      <a href="https://khabarfoori.com/بخش-بازار-تجارت-93/3264441-قیمت-جدید-گوشت-قرمز-امروز-پنج-شنبه-آذر-گوشت-ران-گوسفندی-کیلویی-میلیون-هزار-تومان-عرضه-شد-جدول" target="_blank" rel="noopener">خبرفوری — قیمت گوشت قرمز ۱۲ آذر ۱۴۰۵</a> ·
+      <a href="https://wikiwand.com/fa/articles/کرج" target="_blank" rel="noopener">ویکی‌پدیا — کرج</a> ·
+      <a href="https://balad.ir/city-karaj/cat-meat-and-protein-shop" target="_blank" rel="noopener">بلد — فروشگاه‌های گوشت کرج</a> ·
+      <a href="https://www.shopify.com/blog/how-to-monetize-reels" target="_blank" rel="noopener">Shopify — Instagram Reels</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div id="footerText"></div>
+</footer>
+
+<!-- نوار شناور دوزبانه -->
+<div class="music-tip" id="musicTip" data-en="Tap anywhere to start the music ♪">برای پخش موسیقی، هرجای صفحه را لمس کنید ♪</div>
+<nav class="dock" id="dock" aria-label="Floating bar">
+  <div class="brand"><i></i><span data-en="Padideh">پدیده</span></div>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="btnFa" class="on" aria-pressed="true">فا</button>
+    <button id="btnEn" aria-pressed="false">EN</button>
+  </div>
+  <span class="sep hide-sm"></span>
+  <a class="dk hide-sm" href="#market" data-en="Market">بازار</a>
+  <a class="dk hide-sm" href="#reels" data-en="Reels">ریلز</a>
+  <a class="dk hide-sm" href="#stories" data-en="Stories">استوری</a>
+  <span class="sep"></span>
+  <button id="btnMusic" aria-label="Music" title="Music"><span class="eq"><i></i><i></i><i></i><i></i></span></button>
+  <a class="dk prog-ring" href="#top" aria-label="Top">
+    <svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" stroke="rgba(255,255,255,.12)"/><circle id="ring" cx="21" cy="21" r="17" stroke="#d4a84b" stroke-dasharray="106.8" stroke-dashoffset="106.8" stroke-linecap="round"/></svg>
+    <span style="font-size:13px">↑</span>
+  </a>
+</nav>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
