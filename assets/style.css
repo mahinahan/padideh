@@ -265,7 +265,9 @@ html[dir="ltr"] .reel .badges{align-items:flex-start}
 .cal .s{display:block;margin-top:3px;background:rgba(212,168,75,.2);color:var(--gold-2);border-radius:5px;padding:0 .3rem;font-size:10px}
 
 /* ---------- تیم ---------- */
-.team{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:3rem}
+.team{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:3rem}
+.team .member{grid-column:span 2}
+.team .member:nth-child(-n+2){grid-column:span 3}
 .member{padding:2.2rem}
 .member .avatar{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;margin-bottom:1.2rem;
   background:radial-gradient(circle at 35% 30%,var(--blood-2),#3d0306);box-shadow:0 0 0 2px var(--gold),0 14px 40px rgba(179,18,27,.45)}
@@ -405,3 +407,8 @@ bdi{unicode-bidi:isolate;direction:ltr;font-family:var(--latin);font-weight:800}
   html[dir="ltr"] .scroll-cue{transform:none!important}
   .hero{padding-bottom:4rem}
 }
+
+.depts{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.8rem}
+.depts span{font-size:14px;color:var(--bone-2);border:1px solid var(--line);border-radius:99px;padding:.35rem 1rem;background:rgba(255,255,255,.02)}
+@media (max-width:1100px){.team{grid-template-columns:1fr 1fr}.team .member,.team .member:nth-child(-n+2){grid-column:auto}}
+@media (max-width:860px){.team{grid-template-columns:1fr}}
